@@ -19,6 +19,9 @@ import { UploadDocuments } from './components/Dashboard/UploadDocuments';
 import { TrackStatus } from './components/Dashboard/TrackStatus';
 import { CadetSelectionReview } from './components/Dashboard/CadetSelectionReview';
 import { FinalizedSelections } from './components/Dashboard/FinalizedSelections';
+import { DocumentationUpload } from './components/Dashboard/DocumentationUpload';
+import { ANODocumentCollection } from './components/Dashboard/ANODocumentCollection';
+import { DocumentationVerification } from './components/Dashboard/DocumentationVerification';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const PageWrapper = ({ children }: { children: React.ReactNode }) => (
@@ -51,7 +54,7 @@ const DashboardContent = () => {
       case 'admin':
         return <AdminDashboard />;
       case 'ano':
-        return <ANODashboard />;
+        return <ANODashboard onNavigate={setCurrentPage} />;
       case 'clerk':
       case 'co':
         return <ClerkCODashboard onNavigate={setCurrentPage} />;
@@ -103,7 +106,7 @@ const DashboardContent = () => {
     }
 
     if (currentPage === 'documents' && userData?.role === 'ano') {
-      return <UploadDocuments />;
+      return <ANODocumentCollection />;
     }
 
     if (currentPage === 'status' && userData?.role === 'ano') {
@@ -117,6 +120,14 @@ const DashboardContent = () => {
 
     if (currentPage === 'finalize' && (userData?.role === 'clerk' || userData?.role === 'co')) {
       return <FinalizedSelections />;
+    }
+
+    if (currentPage === 'upload-docs' && (userData?.role === 'clerk' || userData?.role === 'co')) {
+      return <DocumentationUpload />;
+    }
+
+    if (currentPage === 'verify-docs' && (userData?.role === 'clerk' || userData?.role === 'co')) {
+      return <DocumentationVerification />;
     }
 
     return (

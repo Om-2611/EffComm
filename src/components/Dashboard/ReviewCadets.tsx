@@ -6,9 +6,7 @@ import {
   XCircle, 
   Eye, 
   Filter, 
-  Download,
   Calendar,
-  MapPin,
   School,
   ArrowRight,
   UserCheck
@@ -167,7 +165,7 @@ export const ReviewCadets = () => {
       });
 
       // Update submission statuses
-      const updatePromises: Promise<void>[] = [];
+      const updatePromises: Promise<any>[] = [];
       
       for (const [submissionId, selectedCadetsForSubmission] of submissionUpdates) {
         updatePromises.push(

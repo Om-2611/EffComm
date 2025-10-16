@@ -75,16 +75,14 @@ export const ClerkCODashboard = ({ onNavigate }: ClerkCODashboardProps = {}) => 
       // Check if user is CO
       const coUnitsSnapshot = await getDocs(unitsQuery);
       if (!coUnitsSnapshot.empty) {
-        coUnitsSnapshot.forEach((doc) => {
-          unitDoc = { id: doc.id, ...doc.data() } as Unit;
-        });
+        const doc = coUnitsSnapshot.docs[0]; // Get first document
+        unitDoc = { id: doc.id, ...doc.data() } as Unit;
       } else {
         // Check if user is Clerk
         const clerkUnitsSnapshot = await getDocs(clerkQuery);
         if (!clerkUnitsSnapshot.empty) {
-          clerkUnitsSnapshot.forEach((doc) => {
-            unitDoc = { id: doc.id, ...doc.data() } as Unit;
-          });
+          const doc = clerkUnitsSnapshot.docs[0]; // Get first document
+          unitDoc = { id: doc.id, ...doc.data() } as Unit;
         }
       }
 
@@ -272,7 +270,7 @@ export const ClerkCODashboard = ({ onNavigate }: ClerkCODashboardProps = {}) => 
         </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -297,6 +295,27 @@ export const ClerkCODashboard = ({ onNavigate }: ClerkCODashboardProps = {}) => 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.72 }}
+          className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 border border-purple-200"
+        >
+          <Download className="text-purple-600 mb-4" size={32} />
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Upload Forms</h3>
+          <p className="text-sm text-gray-700 mb-4">
+            Upload official forms for selected cadets
+          </p>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => onNavigate && onNavigate('upload-docs')}
+            className="w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors"
+          >
+            Upload Forms
+          </motion.button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75 }}
           className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200"
         >
@@ -308,6 +327,7 @@ export const ClerkCODashboard = ({ onNavigate }: ClerkCODashboardProps = {}) => 
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
+            onClick={() => onNavigate && onNavigate('verify-docs')}
             className="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition-colors"
           >
             Verify Docs

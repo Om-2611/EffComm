@@ -51,7 +51,11 @@ interface CadetSubmission {
   status: 'pending' | 'approved' | 'rejected';
 }
 
-export const ANODashboard = () => {
+interface ANODashboardProps {
+  onNavigate?: (page: string) => void;
+}
+
+export const ANODashboard = ({ onNavigate }: ANODashboardProps = {}) => {
   const { user } = useAuth();
   const [campNotifications, setCampNotifications] = useState<CampNotification[]>([]);
   const [anoCollege, setAnoCollege] = useState<College | null>(null);
@@ -303,7 +307,7 @@ export const ANODashboard = () => {
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {statsConfig.map((stat, index) => {
           const Icon = stat.icon;
           return (
@@ -313,16 +317,56 @@ export const ANODashboard = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -4, scale: 1.02 }}
-              className="bg-white rounded-xl shadow-md p-6 border border-gray-100"
+              className="bg-white rounded-xl shadow-md p-4 sm:p-6 border border-gray-100"
             >
-              <div className={`bg-gradient-to-br ${stat.color} p-3 rounded-lg inline-block mb-4`}>
-                <Icon className="text-white" size={24} />
+              <div className={`bg-gradient-to-br ${stat.color} p-2 sm:p-3 rounded-lg inline-block mb-3 sm:mb-4`}>
+                <Icon className="text-white" size={20} />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900">{stat.value}</h3>
-              <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900">{stat.value}</h3>
+              <p className="text-xs sm:text-sm text-gray-600 mt-1">{stat.label}</p>
             </motion.div>
           );
         })}
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200"
+        >
+          <FileText className="text-blue-600 mb-4" size={32} />
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Documentation Collection</h3>
+          <p className="text-sm text-gray-700 mb-4">
+            Collect and upload filled forms from selected cadets
+          </p>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => onNavigate && onNavigate('documents')}
+            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+          >
+            Collect Documents
+          </motion.button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200"
+        >
+          <School className="text-green-600 mb-4" size={32} />
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Camp Submissions</h3>
+          <p className="text-sm text-gray-700 mb-4">
+            Submit cadets for available camps
+          </p>
+          <div className="text-sm text-gray-600">
+            <span className="font-semibold">{stats.pendingSubmissions}</span> pending submissions
+          </div>
+        </motion.div>
       </div>
 
       {/* Assigned Camps */}
